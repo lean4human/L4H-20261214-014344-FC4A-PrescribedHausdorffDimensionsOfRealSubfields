@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3c362626b3ca0f374ec8eeb72dc59bc24bb667311ea5abec759090578da754ac",
-      "source": {
-        "revision": "b79b9b4d5155e2caa8c5bb6a4a6dd49b5dc88561",
-        "path": "README.md",
-        "sha256": "4f69c8f24b4f9d96f4e8d1e9340ea9ffd47bd59eb6b9280ae2ad009c017f6f27",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some remarks on subgroups of real numbers, Colloquium Mathematicum 42 (1979), printed p. 119, third body paragraph, final sentence, subfield clause.",
-        "prior_credit": "Erdős and Bodo Volkmann proved the additive-subgroup result in 1966 and cited Volkmann's 1960 question on subfields of intermediate dimension. Mauldin proved the subfield and hence subring existence statements under the continuum hypothesis, building on Roy Davies's approach. Edgar and Miller proved the dichotomy for analytic subrings."
-      },
       "reading": {
         "en": {
           "statement": "For every $\\alpha\\in[0,1]$, does there exist a subfield $F\\subseteq\\mathbb{R}$ of Hausdorff dimension $\\alpha$?",
@@ -35,7 +23,43 @@
           "title": "实数子域的豪斯多夫维数能否任意指定",
           "value": "形式化要求每个见证集合对非零元素取乘法逆封闭。取同一载集的底层子环即可见证同一维数下的子环问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "a = 0 可用 ℚ 在 ℝ 中的像，a = 1 可用 ℝ 本身。∞ 因上界 1 被排除。中间维数如二分之一仍在目标范围内。",
+        "correspondence": {
+          "conclusion": "P 断言每个区间参数都能由某个实数子域的 Hausdorff 维数精确实现。在经典逻辑下，¬P 意味着区间内存在一个维数，且所有实数子域均不能实现它。",
+          "correspondence": "冻结双语题面与管理详情第 3 修订逐字一致。固定上游 parts.ii 的 Icc、ℝ≥0∞ 与见证变量 R 分别写为 Set.Icc、ENNReal 与 F 后，命题与冻结目标一致。",
+          "definitions": "Set.Icc 指闭区间，ENNReal 是扩展非负实数，Subfield ℝ 带实数的继承域运算，dimH 用实线的标准欧氏度量计算 F 的实数载集。",
+          "hypotheses": "参数满足 0 ≤ a ≤ 1，见证是 ℝ 的子域。原问和目标都允许任意载集及全体实数，并允许两个端点。",
+          "reviewer": "site-review-6-D630FBc7-CZ550FyVEAoOAtfumC3l8NfaBmniWc_c",
+          "scope": "子域的正解蕴含同维数的含幺子环存在。1979 年同页相邻段落的连续统假设处理 Hartman 的测度与纲问题。该假设未进入原刊第三段这道维数问题。",
+          "source_statement": "Paul Erdős，Some remarks on subgroups of real numbers，Colloquium Mathematicum 42 卷第 1 期，1979 年，第 119 页正文第三段。前句用闭区间量化加法子群的维数，末句沿用同一参数询问子环或子域的存在。本题完整录入其中的子域分支。"
+        },
+        "dependencies": "目标只导入 Mathlib，以 ENNReal、Set.Icc、Subfield、ℝ 和 dimH 陈述闭合 Prop。上游定理头用于陈述对照，带 sorry 的正文不作为证明依赖。",
+        "domains": "a 在 ENNReal 的有限闭单位区间内，与实数的闭单位区间对应。见证 F 取遍 ℝ 的子域，等式的左右两边都在 ENNReal。",
+        "evidence": {
+          "audit_sha256": "6bd593694887a6ae3865a1e373abf77a4f220b06f390e3b7aea56ca35e18879c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b124a30f3f2cabfa633f9f212eeb26ce3ea37df455d6360165af2d62e2a5d2f0"
+        },
+        "nonvacuity": "两端都可达到，中间区间非空。否证需排除某个维数的全部实子域见证，仅排除解析或交织封闭的见证仍留下其他实子域。",
+        "preparer": "site-publication-b79b9b4d5155e2caa8c5bb6a4a6dd49b5dc88561",
+        "reviewer": "site-review-6-D630FBc7-CZ550FyVEAoOAtfumC3l8NfaBmniWc_c",
+        "source_sha256": "4f69c8f24b4f9d96f4e8d1e9340ea9ffd47bd59eb6b9280ae2ad009c017f6f27",
+        "target_digest": "3c362626b3ca0f374ec8eeb72dc59bc24bb667311ea5abec759090578da754ac"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some remarks on subgroups of real numbers, Colloquium Mathematicum 42 (1979), printed p. 119, third body paragraph, final sentence, subfield clause.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Bodo Volkmann proved the additive-subgroup result in 1966 and cited Volkmann's 1960 question on subfields of intermediate dimension. Mauldin proved the subfield and hence subring existence statements under the continuum hypothesis, building on Roy Davies's approach. Edgar and Miller proved the dichotomy for analytic subrings.",
+        "revision": "b79b9b4d5155e2caa8c5bb6a4a6dd49b5dc88561",
+        "sha256": "4f69c8f24b4f9d96f4e8d1e9340ea9ffd47bd59eb6b9280ae2ad009c017f6f27"
+      },
+      "state": "ready",
+      "target_digest": "3c362626b3ca0f374ec8eeb72dc59bc24bb667311ea5abec759090578da754ac"
     }
   }
 }

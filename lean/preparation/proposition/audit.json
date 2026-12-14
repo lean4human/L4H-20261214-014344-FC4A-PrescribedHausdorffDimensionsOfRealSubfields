@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0、1 和所有严格中间值都在量化范围内。ENNReal 的无穷大超过上界 1，区间条件排除它。",
+      "clause": "dimension-quantifier",
+      "conclusion": "对每个满足区间条件的 a，必须存在载集维数由等式给定为 a 的一个实数子域。",
+      "definitions": "Set.Icc 按 ENNReal 的次序取下界与上界均含等号的区间。它与实数单位闭区间逐点对应。",
+      "dependencies": "维数类型取 Mathlib 的 ENNReal，区间取 Set.Icc。上界 1 确保有限，从而可把参数无损地读作通常的实数维数。",
+      "hypotheses": "绑定 a 后唯一的局部前提是 0 ≤ a 且 a ≤ 1。目标没有连续统假设，也没有对子域添加集合正则性条件。",
+      "nonvacuity": "维数 0、1 和二分之一都满足区间条件，故不能通过空域消去全称要求。二分之一仍需实质见证或否证。",
+      "quantifiers": "先全称量化维数 a，再在每个区间成员的分支里要求子域见证。书面题意允许 F 随 a 改变。",
+      "scope_and_credit": "Erdős 1979 年第 119 页第三段从 Erdős 与 Volkmann 的加法子群定理沿用同一维数范围，再提出对子域及子环的存在问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "维数 0 可选 ℚ 在 ℝ 中的像。维数 1 可选整个 ℝ，因为 Subfield ℝ 包含顶子域且原问允许等于 ℝ。",
+      "clause": "subfield-witness",
+      "conclusion": "必须实际存在一个满足后续维数等式的 Subfield ℝ。仅给抽象域或同维数的实加法子群都不足以建立该存在式。",
+      "definitions": "Subfield ℝ 将实数的子集与域封闭条件打包，含 0 和 1，对加法、取负、乘法以及非零元素取逆封闭。",
+      "dependencies": "Mathlib 的 Subfield ℝ 固定环境实数的域结构，集合强制转换使用它的同一载集，保留维数计算所需的子集关系。",
+      "hypotheses": "域运算由环境 ℝ 继承，目标只要求具备子域结构。可在所有子域中取见证，包括有理数像和整个 ℝ。",
+      "nonvacuity": "实数的子域都含有不同的 0 和 1。空集不能满足见证类型，已有子域本身也不能自动满足任意维数约束。",
+      "quantifiers": "存在量词位于每次选定 a 并给出区间证明之后。子域的类型始终为实数的子域，所选择的载集可因 a 而异。",
+      "scope_and_credit": "这里落实 Erdős 的 field 一词，对应固定上游 parts.ii。将这个见证取同载集的底层含幺子环可得到 parts.i 的正向见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a 为 0 时等式要求零维而非空载集，a 为 1 时允许全体实数。每个严格中间值也单独要求精确相等。",
+      "clause": "hausdorff-equality",
+      "conclusion": "等号要求精确实现 a，单有 dimH F ≤ a、dimH F ≥ a 或任意逼近 a 均无法满足这一等式。",
+      "definitions": "Mathlib 的 dimH 给环境度量空间中的集合取豪斯多夫维数，输出 ENNReal。目标传入 F 在 ℝ 中的载集。",
+      "dependencies": "固定 Mathlib 源码中 dimH 以实数已有的度量空间实例求实集合维数。目标不调用上游声明中留作占位的证明。",
+      "hypotheses": "维数使用实线上的欧氏度量，只要求参数落在单位闭区间及 F 为实子域。维数定义允许计算任意载集。",
+      "nonvacuity": "有理数像和全体实数的维数分别为 0 和 1，说明等式会区分见证。仅提交其中之一无法覆盖中间值。",
+      "quantifiers": "等式中的 F 由内层存在量词绑定，右边的 a 由外层全称量词绑定，等式必须对该次选中的配对成立。",
+      "scope_and_credit": "Erdős 1979 年询问精确维数。Mauldin 2016 年得到相同等式的条件性构造，其中连续统假设须随结果保留。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实集合的维数由单调性至多为整个实线的维数 1，且在 ENNReal 中非负。闭区间因此覆盖所有可能取值。",
+      "clause": "ambient-euclidean-metric",
+      "conclusion": "计算的是 F 的实数载集在环境实线中的 Hausdorff 维数，与使用该载集的诱导度量一致。",
+      "definitions": "把子域转换为 Set ℝ 后，dimH 的环境类型为 ℝ，其度量由 Mathlib 的标准实数实例给出。",
+      "dependencies": "Mathlib 中 dimH 接受带 EMetricSpace 实例的环境类型与该类型的集合，此处类型明确为 ℝ。",
+      "hypotheses": "Euclidean metric inherited from ℝ 与中文的诱导欧氏度量相同，目标的子域载集按实线的度量解释。",
+      "nonvacuity": "在标准欧氏度量下，可数的有理数像是零维，整条实线是一维。度量的选取直接决定这些边界见证的维数。",
+      "quantifiers": "同一个环境度量用于每个维数参数和其见证，目标中没有对度量另作存在或全称量化。",
+      "scope_and_credit": "原刊讨论实数的通常 Hausdorff 维数。双语冻结稿写明继承自实线的标准度量，和载集表达在同一环境中。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零是域的成员，书面表述只要求对非零数取乘法逆。Lean 中逆零为零，因此零也满足形式化封闭条件。",
+      "clause": "inherited-field-operations",
+      "conclusion": "见证必须同时符合实子域的代数结构和维数等式。Subfield ℝ 的类型保证乘法及取逆的封闭性。",
+      "definitions": "Subfield ℝ 通过实数的运算定义封闭性。Lean 的全定义取逆把零送到零，结合零属于子域，与书面非零取逆要求相容。",
+      "dependencies": "Subfield ℝ 使用 Mathlib 实数字段实例和子域的封闭条件，dimH 则用同一载集的实数度量实例。",
+      "hypotheses": "双语题面都要求继承实数的域运算。取逆条件内置于见证的类型，未另在维数参数处引入前提。",
+      "nonvacuity": "整数是含幺实子环，包含 2 却不包含其逆二分之一。这说明子域要求确实排除一部分实子环。",
+      "quantifiers": "每个维数的见证都具备同一套子域条件。域的取逆封闭对该见证中的各个非零元素成立。",
+      "scope_and_credit": "Erdős 的 field 子问有这一额外的代数约束。其正解蕴含 ring 子问的正解，field 子问的否证只直接否定本条。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有理像可数，其 Hausdorff 维数为零。Mathlib 的 Real.dimH_univ 给出整个实线维数为一。",
+      "clause": "attainable-endpoints",
+      "conclusion": "a = 0 可由有理数在 ℝ 中的子域像实现，a = 1 可由 ℝ 实现。证明须覆盖两端和内部的每个值。",
+      "definitions": "Icc 表示两端闭区间。在 ENNReal 中 0 和 1 是有限值，与通常实数区间的端点保序对应。",
+      "dependencies": "固定上游第 93 和 100 行分别给出端点证明正文，调用 Set.Countable.dimH_zero 与 Real.dimH_univ。冻结目标依靠 Mathlib 定义陈述。",
+      "hypotheses": "两端点都满足 0 ≤ a 且 a ≤ 1。实数本身是其子域，题面 F ⊆ ℝ 和 Lean 都允许该选取。",
+      "nonvacuity": "端点的存在已经有明确见证。任取一个严格中间维数，例如二分之一，目标仍要求给出达到它的子域。",
+      "quantifiers": "a 的全称范围包括 0 及 1，各端点也进入独立的存在见证要求，所有严格中间值仍保留在目标中。",
+      "scope_and_credit": "Erdős 1979 年原扫描件上 0 ≤ α ≤ 1 含两个等号。固定上游的端点证明只覆盖两项边界结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文假设明确写出两端点，等式对 0 与 1 均有直接见证。因此有效的反例维数必在严格中间区间内。",
+      "clause": "chinese-statement",
+      "conclusion": "Lean 登记正命题 P。验证 P 回答存在性肯定，验证 ¬P 回答否定。经典逻辑下否定等价于某个区间维数对所有实子域均无法达到。",
+      "definitions": "中文的「实数子域」对应 Subfield ℝ，「豪斯多夫维数为 α」对应对实数载集应用 dimH 后等于 a。",
+      "dependencies": "目标是通过 import Mathlib 声明的闭合 Prop。上游 parts.ii 的范围、量词顺序和等式相同，仅有命名与记号差别。",
+      "hypotheses": "中文题面和中文假设限定同一闭区间与标准欧氏度量。见证沿用实数域运算，不另作正则性或集合论限制。",
+      "nonvacuity": "选择一个中间维数会留下对子域的真正存在要求。排除某一个候选子域的等式，仍不足以否证该维数下的存在式。",
+      "quantifiers": "中文的「对每个」管辖闭区间中的 α，「是否存在」位于它的作用域内，只量化该维数的实子域 F。",
+      "scope_and_credit": "中文稿独立陈述 Erdős 第 119 页问题的完整子域分支，与冻结英文和上游 parts.ii 同义。另一个子环分支不并入本题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b124a30f3f2cabfa633f9f212eeb26ce3ea37df455d6360165af2d62e2a5d2f0",
+  "repository": "lean4human/L4H-20261214-014344-FC4A-PrescribedHausdorffDimensionsOfRealSubfields",
+  "reviewer_operation": "site-review-6-D630FBc7-CZ550FyVEAoOAtfumC3l8NfaBmniWc_c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立核读 1979 年期刊印本两页，并从第 119 页扫描件确认前句为 0 ≤ α ≤ 1。第三段末句的 α 延续前句量词，所问是把加法子群换成实子环或实子域后能否实现每个维数。Erdős Problems 1154 转写为同一闭区间的双分支，固定 Formal Conjectures 第 58–60 行明确分出子域子问。冻结的中英文都要求对每个维数存在实子域，Lean 对该子域载集在标准实线中取维数并要求相等。证明或否证这一闭合命题就完整回答所登记的子域子问。1960 年的早期问法只问是否存在某个中间维数，1979 年相邻段的连续统假设处理 Hartman 的别题。",
+  "source_digest": "4f69c8f24b4f9d96f4e8d1e9340ea9ffd47bd59eb6b9280ae2ad009c017f6f27",
+  "target_id": "proposition"
+}

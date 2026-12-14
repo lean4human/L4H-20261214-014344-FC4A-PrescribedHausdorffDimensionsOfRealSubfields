@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $\\alpha\\in[0,1]$",
+      "id": "dimension-quantifier",
+      "lean_fragment": "∀ a ∈ Set.Icc (0 : ENNReal) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a subfield $F\\subseteq\\mathbb{R}$",
+      "id": "subfield-witness",
+      "lean_fragment": "∃ F : Subfield ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "of Hausdorff dimension $\\alpha$?",
+      "id": "hausdorff-equality",
+      "lean_fragment": "dimH (F : Set ℝ) = a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "用 $\\mathbb{R}$ 诱导的欧氏度量计算豪斯多夫维数。",
+      "id": "ambient-euclidean-metric",
+      "lean_fragment": "dimH (F : Set ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "子域沿用实数的域运算，对其中的非零元素取逆仍在域内。",
+      "id": "inherited-field-operations",
+      "lean_fragment": "F : Subfield ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interval $[0,1]$ includes both endpoints.",
+      "id": "attainable-endpoints",
+      "lean_fragment": "Set.Icc (0 : ENNReal) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $\\alpha\\in[0,1]$，是否存在豪斯多夫维数为 $\\alpha$ 的实数子域 $F\\subseteq\\mathbb{R}$？",
+      "id": "chinese-statement",
+      "lean_fragment": "∀ a ∈ Set.Icc (0 : ENNReal) 1, ∃ F : Subfield ℝ, dimH (F : Set ℝ) = a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b79b9b4d5155e2caa8c5bb6a4a6dd49b5dc88561",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for a real subfield of each dimension in the closed unit interval. A proof answers every dimension. A disproof rules out every real subfield at some intermediate dimension.",
+      "credit": "Paul Erdős stated the prescribed-dimension question for rings and fields in 1979. Bodo Volkmann had earlier asked whether an intermediate dimension could occur. R. Daniel Mauldin obtained the subfield construction under the continuum hypothesis, following Roy Davies’s approach. G. A. Edgar and Chris Miller ruled out intermediate dimension for analytic subrings.",
+      "motivation": "The Hausdorff dimension of an additive subgroup of the real line can be prescribed. Requiring closure under multiplication and inverses asks which dimensions can still occur.",
+      "statement": "For every $\\alpha\\in[0,1]$, does there exist a subfield $F\\subseteq\\mathbb{R}$ of Hausdorff dimension $\\alpha$?",
+      "title": "Prescribed Hausdorff dimensions of real subfields"
+    },
+    "zh": {
+      "contribution": "形式化要求闭单位区间内每个维数都有一个实子域见证。证明须覆盖全部维数。否证可通过证明某个中间维数无法由任何实子域实现来完成。",
+      "credit": "Paul Erdős 在 1979 年提出了子环和子域实现给定维数的问题。Bodo Volkmann 更早问过是否存在某个中间维数的实子域。R. Daniel Mauldin 沿用 Roy Davies 的思路，在连续统假设下给出了子域构造。G. A. Edgar 与 Chris Miller 排除了具有中间维数的解析子环。",
+      "motivation": "实数的加法子群可以实现单位区间内的每个豪斯多夫维数。要求集合对乘法和非零元素的取逆也封闭，就引出这些维数还能否实现的问题。",
+      "statement": "对每个 $\\alpha\\in[0,1]$，是否存在豪斯多夫维数为 $\\alpha$ 的实数子域 $F\\subseteq\\mathbb{R}$？",
+      "title": "实数子域的豪斯多夫维数能否任意指定"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-014344-FC4A-PrescribedHausdorffDimensionsOfRealSubfields",
+  "review_scope": {
+    "boundary_cases": "a = 0 可用 ℚ 在 ℝ 中的像，a = 1 可用 ℝ 本身。∞ 因上界 1 被排除。中间维数如二分之一仍在目标范围内。",
+    "correspondence": {
+      "conclusion": "P 断言每个区间参数都能由某个实数子域的 Hausdorff 维数精确实现。在经典逻辑下，¬P 意味着区间内存在一个维数，且所有实数子域均不能实现它。",
+      "correspondence": "冻结双语题面与管理详情第 3 修订逐字一致。固定上游 parts.ii 的 Icc、ℝ≥0∞ 与见证变量 R 分别写为 Set.Icc、ENNReal 与 F 后，命题与冻结目标一致。",
+      "definitions": "Set.Icc 指闭区间，ENNReal 是扩展非负实数，Subfield ℝ 带实数的继承域运算，dimH 用实线的标准欧氏度量计算 F 的实数载集。",
+      "hypotheses": "参数满足 0 ≤ a ≤ 1，见证是 ℝ 的子域。原问和目标都允许任意载集及全体实数，并允许两个端点。",
+      "reviewer": "site-review-6-D630FBc7-CZ550FyVEAoOAtfumC3l8NfaBmniWc_c",
+      "scope": "子域的正解蕴含同维数的含幺子环存在。1979 年同页相邻段落的连续统假设处理 Hartman 的测度与纲问题。该假设未进入原刊第三段这道维数问题。",
+      "source_statement": "Paul Erdős，Some remarks on subgroups of real numbers，Colloquium Mathematicum 42 卷第 1 期，1979 年，第 119 页正文第三段。前句用闭区间量化加法子群的维数，末句沿用同一参数询问子环或子域的存在。本题完整录入其中的子域分支。"
+    },
+    "dependencies": "目标只导入 Mathlib，以 ENNReal、Set.Icc、Subfield、ℝ 和 dimH 陈述闭合 Prop。上游定理头用于陈述对照，带 sorry 的正文不作为证明依赖。",
+    "domains": "a 在 ENNReal 的有限闭单位区间内，与实数的闭单位区间对应。见证 F 取遍 ℝ 的子域，等式的左右两边都在 ENNReal。",
+    "nonvacuity": "两端都可达到，中间区间非空。否证需排除某个维数的全部实子域见证，仅排除解析或交织封闭的见证仍留下其他实子域。",
+    "preparer": "site-publication-b79b9b4d5155e2caa8c5bb6a4a6dd49b5dc88561",
+    "reviewer": "site-review-6-D630FBc7-CZ550FyVEAoOAtfumC3l8NfaBmniWc_c",
+    "source_sha256": "4f69c8f24b4f9d96f4e8d1e9340ea9ffd47bd59eb6b9280ae2ad009c017f6f27",
+    "target_digest": "3c362626b3ca0f374ec8eeb72dc59bc24bb667311ea5abec759090578da754ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some remarks on subgroups of real numbers, Colloquium Mathematicum 42 (1979), printed p. 119, third body paragraph, final sentence, subfield clause.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Bodo Volkmann proved the additive-subgroup result in 1966 and cited Volkmann's 1960 question on subfields of intermediate dimension. Mauldin proved the subfield and hence subring existence statements under the continuum hypothesis, building on Roy Davies's approach. Edgar and Miller proved the dichotomy for analytic subrings.",
+    "revision": "b79b9b4d5155e2caa8c5bb6a4a6dd49b5dc88561",
+    "sha256": "4f69c8f24b4f9d96f4e8d1e9340ea9ffd47bd59eb6b9280ae2ad009c017f6f27"
+  },
+  "source_digest": "4f69c8f24b4f9d96f4e8d1e9340ea9ffd47bd59eb6b9280ae2ad009c017f6f27",
+  "sources": {
+    "README.md": {
+      "sha256": "4f69c8f24b4f9d96f4e8d1e9340ea9ffd47bd59eb6b9280ae2ad009c017f6f27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ a ∈ Set.Icc (0 : ENNReal) 1, ∃ F : Subfield ℝ, dimH (F : Set ℝ) = a\n)\n",
+    "state": "preparing",
+    "target_digest": "3c362626b3ca0f374ec8eeb72dc59bc24bb667311ea5abec759090578da754ac"
+  },
+  "target_id": "proposition"
+}
