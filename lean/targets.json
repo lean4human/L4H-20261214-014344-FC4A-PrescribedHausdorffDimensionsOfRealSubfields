@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-014344-FC4A-PrescribedHausdorffDimensionsOfRealSubfields",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3c362626b3ca0f374ec8eeb72dc59bc24bb667311ea5abec759090578da754ac",
+      "source": {
+        "revision": "597af5158249a8007e04c135bfd0f5b152353e61",
+        "path": "README.md",
+        "sha256": "eea89d19f8903c4d6f2b636e1b61036d24eee303c3ac12046d74109b9295e862",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some remarks on subgroups of real numbers, Colloquium Mathematicum 42 (1979), printed p. 119, third body paragraph, final sentence, subfield clause.",
+        "prior_credit": "Erdős and Bodo Volkmann proved the additive-subgroup result in 1966 and cited Volkmann's 1960 question on subfields of intermediate dimension. Mauldin proved the subfield and hence subring existence statements under the continuum hypothesis, building on Roy Davies's approach. Edgar and Miller proved the dichotomy for analytic subrings."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every $\\alpha\\in[0,1]$, does there exist a subfield $F\\subseteq\\mathbb{R}$ of Hausdorff dimension $\\alpha$?",
+          "title": "Prescribed Hausdorff dimensions of real subfields",
+          "value": "Formalizing this question specifies that each witness must also be closed under multiplicative inversion of nonzero elements. Forgetting inversion gives a witness for the subring question at the same dimension."
+        },
+        "zh": {
+          "statement": "对每个 $\\alpha\\in[0,1]$，是否存在豪斯多夫维数为 $\\alpha$ 的实数子域 $F\\subseteq\\mathbb{R}$？",
+          "title": "实数子域的豪斯多夫维数能否任意指定",
+          "value": "形式化要求每个见证集合对非零元素取乘法逆封闭。取同一载集的底层子环即可见证同一维数下的子环问题。"
+        }
+      }
+    }
+  }
 }
